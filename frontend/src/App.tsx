@@ -11,6 +11,7 @@ import Appointments from "./pages/Appointments";
 import AgentCall from "./pages/AgentCall";
 import Insurance from "./pages/Insurance";
 import NotFound from "./pages/NotFound";
+import { DemoBanner } from "./components/DemoBanner";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <DemoBanner />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Layout />}>

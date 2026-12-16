@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { BACKEND_URL } from "@/lib/config";
 
 interface UploadedFile {
   id: string;
@@ -80,8 +81,8 @@ export default function UploadComponent() {
       formData.append("file", pendingFile.file);
 
       const endpoint = classificationType === "prescription" 
-        ? "http://localhost:8000/upload-prescription"
-        : "http://localhost:8000/upload-lab-report";
+        ? `${BACKEND_URL}/upload-prescription`
+        : `${BACKEND_URL}/upload-lab-report`;
 
       const response = await fetch(endpoint, {
         method: "POST",

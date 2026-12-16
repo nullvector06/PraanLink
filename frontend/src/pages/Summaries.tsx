@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar, TrendingUp, AlertCircle, Heart, Moon, Zap, Pill, ActivitySquare, FileText, Stethoscope, FlaskConical, FileDown, Loader2, ExternalLink } from "lucide-react";
 import { toast } from "sonner";
+import { BACKEND_URL } from "@/lib/config";
 
 interface CheckInSummary {
   id: number;
@@ -88,9 +89,6 @@ export default function Summaries() {
   const [isGeneratingReport, setIsGeneratingReport] = useState(false);
   const [pdfPath, setPdfPath] = useState<string | null>(null);
   const [reportId, setReportId] = useState<number | null>(null);
-
-  const BACKEND_URL = 'http://localhost:8000';
-
   const fetchLatestOverallReport = async () => {
     try {
       const response = await fetch(`${BACKEND_URL}/latest-overall-report`);

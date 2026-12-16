@@ -9,6 +9,7 @@ import { GeminiLiveAPI } from "@/utils/gemini-live-api";
 import { AudioRecorder } from "@/utils/audio-recorder";
 import { AudioStreamer } from "@/utils/audio-streamer";
 import { SequentialCallRecorder } from "@/utils/sequential-call-recorder";
+import { BACKEND_URL, GEMINI_API_KEY } from "@/lib/config";
 
 interface InsurancePlan {
   id: number;
@@ -79,12 +80,9 @@ export default function Insurance() {
   const audioContextRef = useRef<AudioContext | null>(null);
   const initializedRef = useRef(false);
 
-  // Replace with your actual API key
-  const API_KEY = 'AIzaSyBOZvLU8kGhhY_d7dVeO63bucV1RNKJbVU';
+  // Set VITE_GEMINI_API_KEY (see .env.example)
+  const API_KEY = GEMINI_API_KEY;
   const endpoint = `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContent?key=${API_KEY}`;
-
-  // Replace with your backend URL
-  const BACKEND_URL = 'http://localhost:8000';
 
   // Timer effect
   useEffect(() => {
