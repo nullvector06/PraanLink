@@ -3,6 +3,8 @@
 > **🏆 Winner — Healthcare Hackathon @ IIT Bombay (organized by Loop Health)
 Empathy meets intelligence — your proactive health steward walking with you every step of the way.**
 
+**🌐 Live interface demo: [praanlink.pages.dev](https://praanlink.pages.dev)**: the UI only. Voice check-ins, report analysis and summaries need the backend and AI pipeline below, which aren't hosted.
+
 PraanLink reimagines healthcare as a continuous conversation, blending empathy with intelligence. Its goal is to detect health issues before they become critical, making healthcare proactive instead of reactive.
 
 
@@ -213,8 +215,8 @@ The report generation process follows a **7-step pipeline**:
    # or
    bun install
    
-   # Configure environment (if needed)
-   # Create .env file with VITE_API_URL=http://localhost:8000
+   # Configure environment
+   cp .env.example .env.local   # then set VITE_BACKEND_URL and VITE_GEMINI_API_KEY
    ```
 
 4. **AI Pipeline Setup**
@@ -264,10 +266,14 @@ DATABASE_URL=postgresql://user:password@localhost:5432/praanlink
 GOOGLE_API_KEY=your_google_api_key
 ```
 
-#### Frontend (.env)
+#### Frontend (`frontend/.env.local`)
 ```env
-VITE_API_URL=http://localhost:8000
+VITE_BACKEND_URL=http://localhost:8000
+# Used by the voice features in the browser, so it is visible to visitors:
+# restrict the key to your domain and never commit it.
 VITE_GEMINI_API_KEY=your_gemini_api_key
+# true = UI-only demo build that shows a banner instead of needing the backend
+VITE_DEMO_MODE=false
 ```
 
 ---
